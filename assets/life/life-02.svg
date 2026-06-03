@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Life photo placeholder 02</title>
+  <desc id="desc">A window and notebook placeholder.</desc>
+  <rect width="720" height="900" fill="#17202a"/>
+  <rect x="96" y="116" width="528" height="668" rx="8" fill="#243435"/>
+  <path d="M150 180h420v280H150z" fill="#55bdb3"/>
+  <path d="M360 180v280M150 320h420" stroke="#17202a" stroke-width="12"/>
+  <rect x="190" y="560" width="340" height="112" rx="8" fill="#fffaf2"/>
+  <path d="M230 610h180M230 648h260" stroke="#65717a" stroke-width="16" stroke-linecap="round"/>
+</svg>

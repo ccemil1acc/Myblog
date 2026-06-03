@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="一个基于 ESP32-C3 和 ST7789 屏幕的 Codex 桌宠项目记录。">
+    <title>codex桌宠 | Emil1a</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body>
+    <header class="site-header is-scrolled">
+      <a class="brand" href="../index.html#top" aria-label="回到首页">
+        <span class="brand-avatar">
+          <img src="../assets/avatar.png" alt="个人头像" onerror="this.onerror=null; this.src='../assets/avatar.svg';">
+        </span>
+        <span class="brand-name">Emil1a</span>
+      </a>
+      <nav class="nav-links" aria-label="主要导航">
+        <a href="../index.html#writing">文章</a>
+        <a href="../index.html#daily">日常</a>
+        <a href="../index.html#projects">项目</a>
+        <a href="../index.html#about">关于</a>
+      </nav>
+      <a class="icon-button" href="../index.html#projects" aria-label="返回项目列表">←</a>
+    </header>
+
+    <main class="detail-page">
+      <article class="detail-article">
+        <p class="section-kicker">Project</p>
+        <h1>codex桌宠</h1>
+        <div class="project-tags detail-tags" aria-label="项目标签">
+          <span>ESP32-C3</span>
+          <span>ST7789</span>
+          <span>MQTT</span>
+          <span>AI 工作流</span>
+        </div>
+
+        <p class="detail-lead">
+          最近我做了一个小项目：一个基于 ESP32-C3 和 1.54 寸 TFT 屏幕的实体桌宠。它不是单纯播放固定动画的小摆件，而是可以根据我和 Codex 对话、写代码、调试时的状态自动切换表情。
+        </p>
+        <p>
+          当 Codex 在分析问题时，它会显示思考表情；开始写代码或运行命令时，会切到 coding 状态；任务完成时会露出 proud 表情；遇到错误时也会用表情反馈出来。它就像是给 AI 助手做了一个放在桌面上的小身体。
+        </p>
+
+        <h2>项目灵感</h2>
+        <p>
+          最初的灵感来自开源项目 Clawd Mochi。那个项目给 Claude 做了一个桌面实体形象，我觉得这个想法很有意思：如果 AI 不只存在于聊天窗口里，而是有一个能显示情绪和状态的物理载体，它会不会更有“陪伴感”？
+        </p>
+        <p>
+          于是我决定做一个属于 Codex 的版本。硬件尽量简单，成本控制在几十元左右，核心就是一块 ESP32-C3 SuperMini 开发板和一块 240×240 的 ST7789 小屏幕。
+        </p>
+
+        <h2>硬件组成</h2>
+        <p>这个桌宠目前使用的主要硬件包括：</p>
+        <ul>
+          <li>ESP32-C3 SuperMini 开发板</li>
+          <li>1.54 寸 ST7789 240×240 SPI TFT 屏幕</li>
+          <li>杜邦线</li>
+          <li>3D 打印外壳</li>
+          <li>USB-C 供电</li>
+        </ul>
+        <p>
+          屏幕负责显示表情，ESP32-C3 负责联网和接收控制指令。外壳则是根据购买的开发板和屏幕尺寸重新设计的 Codex 风格身体，最后通过 3D 打印完成装配。
+        </p>
+
+        <h2>软件结构</h2>
+        <p>整个项目的控制链路大概是这样：</p>
+        <pre><code>Codex / PowerShell / 浏览器
+        ↓
+电脑端 pet_bridge.py
+        ↓
+MQTT
+        ↓
+ESP32-C3
+        ↓
+ST7789 屏幕显示表情</code></pre>
+        <p>
+          ESP32 端烧录了 Arduino 固件，负责连接 WiFi、订阅 MQTT 消息，并根据收到的表情指令绘制不同脸部表情。
+        </p>
+        <p>电脑端运行一个 bridge 脚本，负责把本地状态转换成 MQTT 指令。比如：</p>
+        <ul>
+          <li><code>thinking</code> -> 思考表情</li>
+          <li><code>coding</code> -> 写代码表情</li>
+          <li><code>done</code> -> 完成/骄傲表情</li>
+          <li><code>error</code> -> 出错表情</li>
+          <li><code>expr:happy</code> -> 开心表情</li>
+          <li><code>expr:inspired</code> -> 灵感表情</li>
+        </ul>
+        <p>
+          这样一来，桌宠就不只是一个被动显示屏，而是可以随着我的工作流程实时变化。
+        </p>
+
+        <h2>目前实现的功能</h2>
+        <ul>
+          <li>通过 MQTT 远程切换表情</li>
+          <li>支持浏览器、PowerShell、bat 脚本控制</li>
+          <li>支持 Codex 工作状态映射</li>
+          <li>支持 thinking、coding、happy、proud、sleeping、angry、blush、wink、inspired 等表情</li>
+          <li>部分状态带轻量动画，例如 coding 的右上角转圈动画</li>
+          <li>电脑端 bridge 可以常驻运行</li>
+          <li>可以通过双击 bat 文件启动和测试</li>
+        </ul>
+        <p>
+          最有意思的一点是，它可以和 Codex 的工作过程产生联动。比如我让 Codex 修改代码时，桌宠会切到 coding；任务完成后，它会切到 proud；如果今天结束了，也可以让它进入 sleeping 状态。
+        </p>
+
+        <h2>为什么不用成品桌面机器人？</h2>
+        <p>
+          市面上有一些带屏幕和表情的桌面机器人，价格通常不低。但拆开来看，核心功能其实并不复杂：一块联网开发板、一块屏幕、一套表情绘制逻辑，再加一个能接收指令的通信协议。
+        </p>
+        <p>自己做的好处是：</p>
+        <ul>
+          <li>成本低</li>
+          <li>可定制</li>
+          <li>可以接入自己的 AI 工作流</li>
+          <li>外观和表情都能自己改</li>
+          <li>更有参与感</li>
+        </ul>
+        <p>
+          它不一定比商业产品精致，但它更像是我自己工作流的一部分。
+        </p>
+
+        <h2>后续计划</h2>
+        <ul>
+          <li>让 bridge 开机自启</li>
+          <li>换成更稳定的 MQTT broker</li>
+          <li>增加更多表情和动画</li>
+          <li>优化 3D 外壳结构</li>
+          <li>让 Codex 在更多场景下自动切换状态</li>
+          <li>增加本地串口或蓝牙控制作为备用方案</li>
+        </ul>
+        <p>
+          这个项目让我感觉很有意思的一点是：AI 原本只是屏幕里的文字，但当它可以用一个实体小设备表达“我在思考”“我在工作”“我完成了”，交互就会突然变得更有生命感。
+        </p>
+        <p>
+          它不是真的有情绪，但它让工作台多了一点反馈，也多了一点陪伴感。
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Codex pet article cover</title>
+  <desc id="desc">A small screen-based desktop pet on a developer desk.</desc>
+  <rect width="960" height="600" fill="#17202a"/>
+  <rect x="88" y="94" width="736" height="392" rx="8" fill="#243435"/>
+  <rect x="136" y="132" width="338" height="228" rx="8" fill="#55bdb3"/>
+  <rect x="532" y="132" width="246" height="228" rx="8" fill="#fffaf2"/>
+  <circle cx="601" cy="218" r="24" fill="#17202a"/>
+  <circle cx="709" cy="218" r="24" fill="#17202a"/>
+  <path d="M614 286c42 34 92 34 134 0" fill="none" stroke="#cf5d4e" stroke-width="18" stroke-linecap="round"/>
+  <path d="M188 220h222M188 268h166M188 316h112" stroke="#17202a" stroke-width="20" stroke-linecap="round" opacity=".72"/>
+  <rect x="268" y="486" width="388" height="34" rx="17" fill="#667445"/>
+  <circle cx="792" cy="102" r="64" fill="#cf5d4e" opacity=".72"/>
+</svg>

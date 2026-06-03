@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Daily notes article cover</title>
+  <desc id="desc">A notebook, coffee, and short daily notes on a calm desk.</desc>
+  <rect width="960" height="600" fill="#edf4f1"/>
+  <rect x="142" y="86" width="514" height="404" rx="8" fill="#fffaf2" stroke="#17202a" stroke-width="10"/>
+  <path d="M220 176h336M220 236h240M220 296h300M220 356h180" stroke="#65717a" stroke-width="18" stroke-linecap="round"/>
+  <rect x="690" y="160" width="130" height="164" rx="48" fill="#1d7f78"/>
+  <rect x="716" y="136" width="78" height="46" rx="23" fill="#55bdb3"/>
+  <circle cx="790" cy="392" r="74" fill="#cf5d4e" opacity=".78"/>
+  <path d="M736 392h108" stroke="#fffaf2" stroke-width="20" stroke-linecap="round"/>
+  <path d="M790 338v108" stroke="#fffaf2" stroke-width="20" stroke-linecap="round"/>
+</svg>

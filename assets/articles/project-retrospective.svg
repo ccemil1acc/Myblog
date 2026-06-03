@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Project retrospective article cover</title>
+  <desc id="desc">A tidy project retrospective board with checked items.</desc>
+  <rect width="960" height="600" fill="#fffaf2"/>
+  <rect x="104" y="88" width="752" height="424" rx="8" fill="#1d2424"/>
+  <rect x="156" y="144" width="220" height="276" rx="8" fill="#55bdb3"/>
+  <rect x="430" y="144" width="220" height="276" rx="8" fill="#f08372"/>
+  <rect x="704" y="144" width="112" height="276" rx="8" fill="#b2c179"/>
+  <path d="M188 210l30 30 76-86M188 300l30 30 76-86" fill="none" stroke="#17202a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M474 218h106M474 292h138M474 366h84" stroke="#fffaf2" stroke-width="18" stroke-linecap="round"/>
+  <path d="M738 216h44M738 292h44M738 368h44" stroke="#17202a" stroke-width="18" stroke-linecap="round"/>
+</svg>

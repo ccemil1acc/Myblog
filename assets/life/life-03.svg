@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Life photo placeholder 03</title>
+  <desc id="desc">A small travel memory placeholder.</desc>
+  <rect width="720" height="900" fill="#fffaf2"/>
+  <rect x="92" y="126" width="536" height="648" rx="8" fill="#1d2424"/>
+  <path d="M130 580l150-190 122 146 82-98 106 142v90H130z" fill="#667445"/>
+  <circle cx="508" cy="246" r="72" fill="#f08372"/>
+  <path d="M190 694h340" stroke="#fffaf2" stroke-width="20" stroke-linecap="round"/>
+</svg>

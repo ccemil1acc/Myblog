@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title desc">
+  <title id="title">Life photo placeholder 01</title>
+  <desc id="desc">A calm desk scene placeholder.</desc>
+  <rect width="720" height="900" fill="#edf4f1"/>
+  <rect x="92" y="126" width="536" height="648" rx="8" fill="#fffaf2" stroke="#17202a" stroke-width="8"/>
+  <circle cx="512" cy="250" r="68" fill="#f08372"/>
+  <rect x="156" y="388" width="270" height="34" rx="17" fill="#65717a"/>
+  <rect x="156" y="468" width="390" height="34" rx="17" fill="#1d7f78"/>
+  <rect x="156" y="548" width="220" height="34" rx="17" fill="#667445"/>
+</svg>

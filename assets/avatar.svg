@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Avatar placeholder</title>
+  <desc id="desc">A placeholder avatar that can be replaced with a personal photo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="28" y1="18" x2="210" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55bdb3"/>
+      <stop offset="0.52" stop-color="#f08372"/>
+      <stop offset="1" stop-color="#667445"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#bg)"/>
+  <circle cx="120" cy="92" r="42" fill="#fffaf2" opacity="0.94"/>
+  <path d="M48 206c12-48 42-74 72-74s60 26 72 74" fill="#fffaf2" opacity="0.94"/>
+</svg>
