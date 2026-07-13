@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN" data-page="blog">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Emil1a 的技术笔记、生活记录和项目复盘。">
+    <title>Emil1a | Blog</title>
+    <link rel="icon" type="image/png" href="assets/ui/rose-loader.png">
+    <script>try{const r=document.documentElement;r.dataset.theme=localStorage.getItem("eb-theme")||localStorage.getItem("theme")||"";r.dataset.transition=sessionStorage.getItem("eb-transition")||"page"}catch{}</script>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="site-header is-scrolled" data-header>
+      <a class="brand" href="index.html" aria-label="回到首页" data-i18n-aria="nav.homeAria">
+        <span class="brand-avatar">
+          <img src="assets/avatar.png" alt="个人头像" onerror="this.onerror=null; this.src='assets/avatar.svg';">
+        </span>
+        <span class="brand-name">Emil1a</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主要导航" data-i18n-aria="nav.mainAria">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <a href="blog.html" aria-current="page" data-i18n="nav.blog">Blog</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="language-button" type="button" data-lang-toggle aria-label="Switch language">EN</button>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="切换主题" data-i18n-aria="nav.themeAria">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="blog-page">
+      <section class="section blog-hero-section" aria-labelledby="blog-page-title">
+        <div class="section-inner blog-hero-grid">
+          <div>
+            <p class="section-kicker" data-i18n="blog.kicker">Archive · 03 Entries</p>
+            <h1 id="blog-page-title" data-i18n="blog.title">写下正在发生的事</h1>
+            <p class="detail-lead" data-i18n="blog.lead">
+              技术实验、生活碎片和项目复盘。这里不追求完整答案，只记录每一次向前走的过程。
+            </p>
+          </div>
+          <div class="blog-emblem transition-blog-core" aria-hidden="true">
+            <span class="pixel-bloom pixel-bloom--large"></span>
+            <span class="blog-emblem-ring"></span>
+            <span class="blog-emblem-label">LOG 03</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section blog-archive" aria-labelledby="archive-title">
+        <div class="section-inner">
+          <div class="section-heading archive-heading">
+            <div>
+              <p class="section-kicker" data-i18n="blog.archiveKicker">Inventory</p>
+              <h2 id="archive-title" data-i18n="blog.archiveTitle">全部文章</h2>
+            </div>
+            <div class="segmented" aria-label="文章分类" data-i18n-aria="blog.filterAria">
+              <button class="segment active" type="button" data-filter="all" aria-pressed="true" data-i18n="blog.filterAll">全部</button>
+              <button class="segment" type="button" data-filter="dev" aria-pressed="false" data-i18n="blog.filterDev">开发</button>
+              <button class="segment" type="button" data-filter="notes" aria-pressed="false" data-i18n="blog.filterNotes">笔记</button>
+              <button class="segment" type="button" data-filter="review" aria-pressed="false" data-i18n="blog.filterReview">复盘</button>
+            </div>
+          </div>
+
+          <div class="post-grid blog-post-grid" aria-live="polite">
+            <article class="card post-card blog-post-card" data-kind="dev">
+              <a class="post-image transition-codex-pet" href="posts/codex-pet.html" aria-label="阅读 codex桌宠" data-i18n-aria="posts.codexPetAria">
+                <img src="assets/articles/codex-pet.png" alt="codex桌宠文章配图" data-i18n-alt="posts.codexPetImageAlt">
+              </a>
+              <div class="post-body">
+                <div class="meta-row">
+                  <time datetime="2026-05-31">2026.05.31</time>
+                  <span data-i18n="posts.devTag">开发</span>
+                </div>
+                <h3><a href="posts/codex-pet.html" data-i18n="posts.codexPetTitle">我做了一个会跟着 Codex 状态变化表情的桌宠</a></h3>
+                <p data-i18n="posts.codexPetExcerpt">一个基于 ESP32-C3 和 1.54 寸 TFT 屏幕的实体桌宠，可以根据我和 Codex 对话、写代码、调试时的状态自动切换表情。</p>
+              </div>
+            </article>
+
+            <article class="card post-card blog-post-card" data-kind="notes">
+              <a class="post-image transition-daily-notes" href="posts/daily-notes.html" aria-label="阅读 把日常记录做轻一点" data-i18n-aria="posts.dailyNotesAria">
+                <img src="assets/articles/daily-notes.svg" alt="日常记录文章配图" data-i18n-alt="posts.dailyNotesImageAlt" loading="lazy">
+              </a>
+              <div class="post-body">
+                <div class="meta-row">
+                  <time datetime="2026-05-22">2026.05.22</time>
+                  <span data-i18n="posts.noteTag">笔记</span>
+                </div>
+                <h3><a href="posts/daily-notes.html" data-i18n="posts.dailyNotesTitle">把日常记录做轻一点</a></h3>
+                <p data-i18n="posts.dailyNotesExcerpt">日常分享不一定要像文章那样完整，短句、照片、一个链接，都可以成为之后回看的线索。</p>
+              </div>
+            </article>
+
+            <article class="card post-card blog-post-card" data-kind="review">
+              <a class="post-image transition-retrospective" href="posts/project-retrospective.html" aria-label="阅读 一个小项目结束后的整理清单" data-i18n-aria="posts.retrospectiveAria">
+                <img src="assets/articles/project-retrospective.svg" alt="项目复盘文章配图" data-i18n-alt="posts.retrospectiveImageAlt" loading="lazy">
+              </a>
+              <div class="post-body">
+                <div class="meta-row">
+                  <time datetime="2026-05-13">2026.05.13</time>
+                  <span data-i18n="posts.reviewTag">复盘</span>
+                </div>
+                <h3><a href="posts/project-retrospective.html" data-i18n="posts.retrospectiveTitle">一个小项目结束后的整理清单</a></h3>
+                <p data-i18n="posts.retrospectiveExcerpt">记录做对的选择、卡住的问题、下次可以复用的代码和不值得重复踩的坑。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Yi's Space</span>
+      <button class="footer-action" type="button" data-copy-email>ccemil1acc@gamil.com</button>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

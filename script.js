@@ -4,14 +4,68 @@ const themeToggle = document.querySelector("[data-theme-toggle]");
 const languageToggle = document.querySelector("[data-lang-toggle]");
 const filterButtons = document.querySelectorAll("[data-filter]");
 const notes = document.querySelectorAll("[data-kind]");
+const filterGrid = document.querySelector(".blog-post-grid");
 const copyEmail = document.querySelector("[data-copy-email]");
 const scriptUrl = document.currentScript?.src || new URL("script.js", window.location.href).href;
 const introBloomUrl = new URL("assets/ui/rose-bloom-sprite.png", scriptUrl).href;
+
+function getRoute(url) {
+  const path = new URL(url, window.location.href).pathname.replace(/\\/g, "/").toLowerCase();
+
+  if (path.endsWith("/about.html")) return { kind: "about", article: "" };
+  if (path.endsWith("/blog.html")) return { kind: "blog", article: "" };
+  if (path.endsWith("/posts/codex-pet.html")) return { kind: "post", article: "codex-pet" };
+  if (path.endsWith("/posts/daily-notes.html")) return { kind: "post", article: "daily-notes" };
+  if (path.endsWith("/posts/project-retrospective.html")) return { kind: "post", article: "retrospective" };
+  if (path.endsWith("/index.html") || path.endsWith("/")) return { kind: "home", article: "" };
+
+  return { kind: "other", article: "" };
+}
+
+function getTransitionMode(fromUrl, toUrl) {
+  const from = getRoute(fromUrl);
+  const to = getRoute(toUrl);
+  const routePair = new Set([from.kind, to.kind]);
+
+  if (routePair.size === 2 && routePair.has("home") && routePair.has("about")) return "profile";
+  if (routePair.size === 2 && routePair.has("home") && routePair.has("blog")) return "archive";
+
+  const article = to.article || from.article;
+  const listToPost = ["home", "blog"].includes(from.kind) && to.kind === "post";
+  const postToList = from.kind === "post" && ["home", "blog"].includes(to.kind);
+  if (article && (listToPost || postToList)) return `article-${article}`;
+
+  return "page";
+}
+
+function preparePageTransition(toUrl) {
+  const mode = getTransitionMode(window.location.href, toUrl);
+  root.dataset.transition = mode;
+  try {
+    sessionStorage.setItem("eb-transition", mode);
+  } catch {
+    // The transition still works on the current page when storage is unavailable.
+  }
+}
+
+document.addEventListener("click", (event) => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const link = event.target.closest("a[href]");
+  if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+  const destination = new URL(link.href, window.location.href);
+  if (destination.origin !== window.location.origin) return;
+  if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
+
+  preparePageTransition(destination.href);
+}, { capture: true });
 
 const translations = {
   zh: {
     title: {
       home: "Emil1a | Home",
+      blog: "Emil1a | Blog",
       about: "Emil1a | About",
     },
     nav: {
@@ -30,12 +84,27 @@ const translations = {
       quickAria: "快捷入口",
       readBlog: "最近文章",
       aboutMe: "关于我",
+      nowAria: "当前状态",
+      nowLabel: "NOW · 正在学习，也在把想法做成小项目",
       introKicker: "Intro",
       introTitle: "简短介绍",
       introBody: "最近完成了一个可以自动化根据 codex 对话内容生成表情并播放的小桌宠。",
       blogKicker: "Blog",
       blogTitle: "最近文章",
       backTop: "返回顶部",
+      allPosts: "查看全部文章 →",
+    },
+    blog: {
+      kicker: "Archive · 03 Entries",
+      title: "写下正在发生的事",
+      lead: "技术实验、生活碎片和项目复盘。这里不追求完整答案，只记录每一次向前走的过程。",
+      archiveKicker: "Inventory",
+      archiveTitle: "全部文章",
+      filterAria: "文章分类",
+      filterAll: "全部",
+      filterDev: "开发",
+      filterNotes: "笔记",
+      filterReview: "复盘",
     },
     posts: {
       devTag: "开发",
@@ -58,16 +127,23 @@ const translations = {
       kicker: "About",
       title: "关于 Emil1a",
       lead: "一个刚开始的初学者，希望通过一次次实践提升自己，也想把这个 Blog 慢慢变成记录生活和项目的地方。",
+      tagsAria: "个人兴趣标签",
+      role: "持续成长中的开发者",
       detailKicker: "Profile",
       detailTitle: "详细介绍",
       detailBody: "我正在学习如何把想法做成真实可用的项目，喜欢记录技术尝试、生活碎片和一些阶段性的复盘。这个页面之后可以继续补充更完整的经历、兴趣、作品链接和照片。",
+      currentlyLabel: "Currently",
+      currentlyValue: "学习 Web 与嵌入式开发",
+      interestsLabel: "Interests",
+      interestsValue: "动漫 · 像素艺术 · 独立项目",
+      toolsLabel: "Tools",
       socialKicker: "Links",
       socialTitle: "社交媒体",
       socialGithub: "替换成你的 GitHub",
       socialMedia: "社交账号",
       socialPlaceholder: "替换成你的主页链接",
-      expKicker: "Experience",
-      expTitle: "经历",
+      expKicker: "Quest Log",
+      expTitle: "成长记录",
       expOneTitle: "开始搭建个人 Blog",
       expOneBody: "整理个人主页、文章结构、项目页面和日常记录方式。",
       expTwoTitle: "制作 codex 桌宠",
@@ -85,6 +161,7 @@ const translations = {
   en: {
     title: {
       home: "Emil1a | Home",
+      blog: "Emil1a | Blog",
       about: "Emil1a | About",
     },
     nav: {
@@ -103,12 +180,27 @@ const translations = {
       quickAria: "Quick links",
       readBlog: "Recent Posts",
       aboutMe: "About Me",
+      nowAria: "Current status",
+      nowLabel: "NOW · Learning and turning ideas into small projects",
       introKicker: "Intro",
       introTitle: "Short Intro",
       introBody: "I recently built a small desktop pet that can generate and play expressions based on Codex conversations.",
       blogKicker: "Blog",
       blogTitle: "Recent Posts",
       backTop: "Back to Top",
+      allPosts: "View all posts →",
+    },
+    blog: {
+      kicker: "Archive · 03 Entries",
+      title: "Notes from things in progress",
+      lead: "Technical experiments, life fragments, and project retrospectives. Not final answers—just a record of moving forward.",
+      archiveKicker: "Inventory",
+      archiveTitle: "All Posts",
+      filterAria: "Post categories",
+      filterAll: "All",
+      filterDev: "Dev",
+      filterNotes: "Notes",
+      filterReview: "Review",
     },
     posts: {
       devTag: "Dev",
@@ -131,16 +223,23 @@ const translations = {
       kicker: "About",
       title: "About Emil1a",
       lead: "A beginner learning through practice, slowly turning this blog into a place for projects, notes, and life records.",
+      tagsAria: "Personal interest tags",
+      role: "Developer in progress",
       detailKicker: "Profile",
       detailTitle: "Detailed Intro",
       detailBody: "I am learning how to turn ideas into real, usable projects. I like recording technical experiments, life fragments, and periodic retrospectives. This page can later grow with fuller experience, interests, work links, and photos.",
+      currentlyLabel: "Currently",
+      currentlyValue: "Learning web and embedded development",
+      interestsLabel: "Interests",
+      interestsValue: "Anime · Pixel art · Indie projects",
+      toolsLabel: "Tools",
       socialKicker: "Links",
       socialTitle: "Social Media",
       socialGithub: "Replace with your GitHub",
       socialMedia: "Social",
       socialPlaceholder: "Replace with your profile link",
-      expKicker: "Experience",
-      expTitle: "Experience",
+      expKicker: "Quest Log",
+      expTitle: "Progress Log",
       expOneTitle: "Started Building a Personal Blog",
       expOneBody: "Organized the homepage, article structure, project pages, and daily note flow.",
       expTwoTitle: "Built a Codex Desktop Pet",
@@ -239,34 +338,56 @@ function initializeIntroSplash() {
   if (!profileAvatar) return;
 
   try {
-    if (sessionStorage.getItem("blog-intro-played-v2")) return;
-    sessionStorage.setItem("blog-intro-played-v2", "true");
+    if (sessionStorage.getItem("blog-intro-played-v3")) return;
+    sessionStorage.setItem("blog-intro-played-v3", "true");
   } catch {
     // The intro can still play when session storage is unavailable.
   }
 
+  const avatarRect = profileAvatar.getBoundingClientRect();
+  const avatarSize = avatarRect.width;
   const splash = document.createElement("div");
-  const petals = Array.from({ length: 30 }, (_, index) => {
+  const petals = Array.from({ length: 18 }, (_, index) => {
     const layer = index % 6 === 0 ? "front" : index % 2 === 0 ? "back" : "middle";
     return `<i class="falling-petal falling-petal--${layer}"></i>`;
   }).join("");
+  const burstPetals = Array.from({ length: 10 }, (_, index) => {
+    const angle = -96 + index * 36 + (index % 2 ? 8 : -5);
+    const distance = avatarSize * (0.62 + (index % 3) * 0.16);
+    const x = Math.cos(angle * Math.PI / 180) * distance;
+    const y = Math.sin(angle * Math.PI / 180) * distance;
+    const turn = index % 2 ? 220 + index * 17 : -210 - index * 19;
+    return `<i class="bloom-burst-petal" style="--burst-x:${x.toFixed(1)}px;--burst-y:${y.toFixed(1)}px;--burst-turn:${turn}deg;--burst-delay:${index * 22}ms"></i>`;
+  }).join("");
+  const glints = [
+    [-0.78, -0.48, 0],
+    [0.72, -0.66, 80],
+    [0.94, 0.12, 150],
+    [-0.68, 0.58, 210],
+    [0.22, -0.92, 270],
+  ].map(([x, y, delay]) => `<i class="intro-pixel-glint" style="--glint-x:${(x * avatarSize).toFixed(1)}px;--glint-y:${(y * avatarSize).toFixed(1)}px;--glint-delay:${delay}ms"></i>`).join("");
 
   splash.className = "intro-splash";
-  splash.setAttribute("aria-hidden", "true");
   splash.innerHTML = `
-    <div class="intro-curtain"></div>
-    <div class="intro-aura"></div>
-    <div class="intro-ripple"></div>
-    <div class="falling-petals">
+    <div class="intro-curtain" aria-hidden="true"></div>
+    <div class="intro-reveal-outline" aria-hidden="true">
+      ${Array.from({ length: 8 }, (_, index) => `<i style="--petal-angle:${index * 45}deg"></i>`).join("")}
+    </div>
+    <div class="intro-aura" aria-hidden="true"></div>
+    <div class="intro-ripple" aria-hidden="true"></div>
+    <div class="falling-petals" aria-hidden="true">
       ${petals}
     </div>
-    <div class="bloom-stage">
+    <div class="bloom-burst" aria-hidden="true">${burstPetals}</div>
+    <div class="intro-glints" aria-hidden="true">${glints}</div>
+    <div class="intro-avatar-halo" aria-hidden="true"></div>
+    <div class="bloom-stage" aria-hidden="true">
       <div class="bloom-glow" style="--bloom-sprite: url('${introBloomUrl}')"></div>
       <div class="bloom-sprite" style="--bloom-sprite: url('${introBloomUrl}')"></div>
     </div>
+    <button class="intro-skip" type="button" aria-label="跳过开屏动画">SKIP</button>
   `;
 
-  const avatarRect = profileAvatar.getBoundingClientRect();
   splash.style.setProperty("--intro-x", `${avatarRect.left + avatarRect.width / 2}px`);
   splash.style.setProperty("--intro-y", `${avatarRect.top + avatarRect.height / 2}px`);
   splash.style.setProperty("--intro-size", `${avatarRect.width}px`);
@@ -275,12 +396,23 @@ function initializeIntroSplash() {
   document.body.prepend(splash);
   window.requestAnimationFrame(() => splash.classList.add("is-playing"));
 
-  window.setTimeout(() => {
+  let dismissed = false;
+  const dismissIntro = () => {
+    if (dismissed) return;
+    dismissed = true;
     splash.classList.add("is-leaving");
     document.body.classList.remove("intro-active");
-  }, 1320);
+    window.removeEventListener("keydown", handleIntroKeydown);
+    window.setTimeout(() => splash.remove(), 360);
+  };
+  const handleIntroKeydown = (event) => {
+    if (["Escape", "Enter", " "].includes(event.key)) dismissIntro();
+  };
 
-  window.setTimeout(() => splash.remove(), 1800);
+  splash.querySelector(".intro-skip")?.addEventListener("click", dismissIntro);
+  window.addEventListener("keydown", handleIntroKeydown);
+  window.setTimeout(() => splash.classList.add("is-curtain-clear"), 720);
+  window.setTimeout(dismissIntro, 1240);
 }
 
 applyLanguage(localStorage.getItem("lang") || "zh");
@@ -305,10 +437,15 @@ filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const filter = button.dataset.filter;
 
-    filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
     notes.forEach((note) => {
       note.classList.toggle("is-hidden", filter !== "all" && note.dataset.kind !== filter);
     });
+    filterGrid?.classList.toggle("is-filtering", filter !== "all");
   });
 });
 
