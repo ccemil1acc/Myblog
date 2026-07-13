@@ -5,6 +5,8 @@ const languageToggle = document.querySelector("[data-lang-toggle]");
 const filterButtons = document.querySelectorAll("[data-filter]");
 const notes = document.querySelectorAll("[data-kind]");
 const copyEmail = document.querySelector("[data-copy-email]");
+const scriptUrl = document.currentScript?.src || new URL("script.js", window.location.href).href;
+const introBloomUrl = new URL("assets/ui/rose-bloom-sprite.png", scriptUrl).href;
 
 const translations = {
   zh: {
@@ -23,6 +25,7 @@ const translations = {
     home: {
       eyebrow: "Developer · Writer · Daily Notes",
       title: "我的生活碎片",
+      name: "Emil1a",
       heroCopy: "这里会放我的技术笔记、生活感悟、阅读思考，以及一些不需要太正式却值得留下的日常片段。",
       quickAria: "快捷入口",
       readBlog: "最近文章",
@@ -95,6 +98,7 @@ const translations = {
     home: {
       eyebrow: "Developer · Writer · Daily Notes",
       title: "Life Fragments",
+      name: "Emil1a",
       heroCopy: "A place for technical notes, life reflections, reading thoughts, and small daily moments worth keeping.",
       quickAria: "Quick links",
       readBlog: "Recent Posts",
@@ -153,7 +157,7 @@ const translations = {
   },
 };
 
-const savedTheme = localStorage.getItem("theme");
+const savedTheme = localStorage.getItem("eb-theme") || localStorage.getItem("theme");
 if (savedTheme) {
   root.dataset.theme = savedTheme;
 }
@@ -208,8 +212,8 @@ function initializeTiltCards() {
       const y = event.clientY - rect.top;
       const xPercent = x / rect.width;
       const yPercent = y / rect.height;
-      const rotateY = (xPercent - 0.5) * 14;
-      const rotateX = (0.5 - yPercent) * 12;
+      const rotateY = (xPercent - 0.5) * 8;
+      const rotateX = (0.5 - yPercent) * 8;
 
       card.style.transition = "transform 60ms ease, box-shadow 180ms ease, border-color 180ms ease";
       card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
@@ -228,14 +232,67 @@ function initializeTiltCards() {
   });
 }
 
+function initializeIntroSplash() {
+  if (root.dataset.page !== "home" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const profileAvatar = document.querySelector(".hero-profile-avatar");
+  if (!profileAvatar) return;
+
+  try {
+    if (sessionStorage.getItem("blog-intro-played-v2")) return;
+    sessionStorage.setItem("blog-intro-played-v2", "true");
+  } catch {
+    // The intro can still play when session storage is unavailable.
+  }
+
+  const splash = document.createElement("div");
+  const petals = Array.from({ length: 30 }, (_, index) => {
+    const layer = index % 6 === 0 ? "front" : index % 2 === 0 ? "back" : "middle";
+    return `<i class="falling-petal falling-petal--${layer}"></i>`;
+  }).join("");
+
+  splash.className = "intro-splash";
+  splash.setAttribute("aria-hidden", "true");
+  splash.innerHTML = `
+    <div class="intro-curtain"></div>
+    <div class="intro-aura"></div>
+    <div class="intro-ripple"></div>
+    <div class="falling-petals">
+      ${petals}
+    </div>
+    <div class="bloom-stage">
+      <div class="bloom-glow" style="--bloom-sprite: url('${introBloomUrl}')"></div>
+      <div class="bloom-sprite" style="--bloom-sprite: url('${introBloomUrl}')"></div>
+    </div>
+  `;
+
+  const avatarRect = profileAvatar.getBoundingClientRect();
+  splash.style.setProperty("--intro-x", `${avatarRect.left + avatarRect.width / 2}px`);
+  splash.style.setProperty("--intro-y", `${avatarRect.top + avatarRect.height / 2}px`);
+  splash.style.setProperty("--intro-size", `${avatarRect.width}px`);
+
+  document.body.classList.add("intro-active");
+  document.body.prepend(splash);
+  window.requestAnimationFrame(() => splash.classList.add("is-playing"));
+
+  window.setTimeout(() => {
+    splash.classList.add("is-leaving");
+    document.body.classList.remove("intro-active");
+  }, 1320);
+
+  window.setTimeout(() => splash.remove(), 1800);
+}
+
 applyLanguage(localStorage.getItem("lang") || "zh");
 syncHeader();
 initializeTiltCards();
+initializeIntroSplash();
 window.addEventListener("scroll", syncHeader, { passive: true });
 
 themeToggle?.addEventListener("click", () => {
   const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = nextTheme;
+  localStorage.setItem("eb-theme", nextTheme);
   localStorage.setItem("theme", nextTheme);
 });
 

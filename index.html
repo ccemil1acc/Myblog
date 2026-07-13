@@ -8,10 +8,11 @@
       content="一个关于创作、开发、阅读和日常记录的个人主页。"
     >
     <title>Emil1a | Home</title>
-    <link rel="preload" href="assets/hero-workspace.png" as="image">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <header class="site-header" data-header>
       <a class="brand" href="#top" aria-label="回到首页" data-i18n-aria="nav.homeAria">
         <span class="brand-avatar">
@@ -36,11 +37,12 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-media" src="assets/hero-workspace.png" alt="书桌、电脑和笔记本组成的个人创作空间">
         <div class="hero-overlay"></div>
         <div class="hero-content">
+          <p class="home-label" data-i18n="home.title">我的生活碎片</p>
+          <img class="hero-profile-avatar" src="assets/avatar.png" alt="个人头像" onerror="this.onerror=null; this.src='assets/avatar.svg';">
           <p class="eyebrow" data-i18n="home.eyebrow">Developer · Writer · Daily Notes</p>
-          <h1 id="hero-title" data-i18n="home.title">我的生活碎片</h1>
+          <h1 id="hero-title" data-i18n="home.name">Emil1a</h1>
           <p class="hero-copy" data-i18n="home.heroCopy">
             这里会放我的技术笔记、生活感悟、阅读思考，以及一些不需要太正式却值得留下的日常片段。
           </p>
@@ -51,7 +53,7 @@
         </div>
       </section>
 
-      <section class="section intro-band" id="home-intro" aria-labelledby="intro-title">
+      <section class="section intro-band" id="home-intro" aria-labelledby="intro-title" hidden>
         <div class="section-inner intro-grid">
           <div>
             <p class="section-kicker" data-i18n="home.introKicker">Intro</p>
@@ -76,7 +78,7 @@
           <div class="post-grid">
             <article class="card post-card">
               <a class="post-image" href="posts/codex-pet.html" aria-label="阅读 codex桌宠" data-i18n-aria="posts.codexPetAria">
-                <img src="assets/articles/codex-pet.svg" alt="codex桌宠文章配图" data-i18n-alt="posts.codexPetImageAlt" loading="lazy">
+                <img src="assets/articles/codex-pet.png" alt="codex桌宠文章配图" data-i18n-alt="posts.codexPetImageAlt" loading="lazy">
               </a>
               <div class="post-body">
                 <div class="meta-row">
